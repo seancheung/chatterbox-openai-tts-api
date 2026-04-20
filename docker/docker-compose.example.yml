@@ -1,0 +1,62 @@
+services:
+  chatterbox-en-cuda:
+    image: ghcr.io/seancheung/chatterbox-openai-tts-api:cuda-latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./voices:/voices:ro
+      - ./cache:/root/.cache
+    environment:
+      CHATTERBOX_VARIANT: "en"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  chatterbox-multilingual-cuda:
+    image: ghcr.io/seancheung/chatterbox-openai-tts-api:cuda-latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./voices:/voices:ro
+      - ./cache:/root/.cache
+    environment:
+      CHATTERBOX_VARIANT: "multilingual"
+      CHATTERBOX_DEFAULT_LANGUAGE: "en"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  chatterbox-turbo-cuda:
+    image: ghcr.io/seancheung/chatterbox-openai-tts-api:cuda-latest
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./voices:/voices:ro
+      - ./cache:/root/.cache
+    environment:
+      CHATTERBOX_VARIANT: "turbo"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  chatterbox-en-cpu:
+    image: ghcr.io/seancheung/chatterbox-openai-tts-api:latest
+    ports:
+      - "8010:8000"
+    volumes:
+      - ./voices:/voices:ro
+      - ./cache:/root/.cache
+    environment:
+      CHATTERBOX_VARIANT: "en"

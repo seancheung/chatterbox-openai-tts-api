@@ -1,0 +1,13 @@
+# Chatterbox runtime deps (subset of chatterbox/pyproject.toml — no gradio).
+librosa==0.11.0
+s3tokenizer
+transformers==5.2.0
+diffusers==0.29.0
+resemble-perth @ git+https://github.com/resemble-ai/Perth.git@master
+conformer==0.3.2
+einops>=0.7.0
+safetensors==0.5.3
+spacy-pkuseg
+pykakasi==2.3.0
+pyloudnorm
+omegaconf
